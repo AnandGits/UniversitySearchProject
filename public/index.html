@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Match Finder</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f0f4f8;
+      color: #1a202c;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      color: white;
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+    header h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.5px; }
+    header p  { margin-top: 0.5rem; opacity: 0.85; font-size: 1rem; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+    /* ── Form card ── */
+    .search-card {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,.08);
+    }
+    .search-card h2 { font-size: 1.1rem; font-weight: 600; margin-bottom: 1.5rem; color: #374151; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label { font-size: 0.8rem; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: 0.04em; }
+    .form-group input,
+    .form-group select {
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: #111827;
+      background: #fff;
+      transition: border-color .15s;
+      width: 100%;
+    }
+    .form-group input:focus,
+    .form-group select:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,.15); }
+
+    .form-actions { margin-top: 1.75rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .btn-search {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 0.7rem 2rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .btn-search:hover { background: #1d4ed8; }
+    .btn-search:disabled { background: #93c5fd; cursor: not-allowed; }
+    .btn-clear { background: none; border: 1px solid #d1d5db; padding: 0.65rem 1.25rem; border-radius: 8px; font-size: 0.9rem; cursor: pointer; color: #6b7280; }
+    .btn-clear:hover { background: #f9fafb; }
+
+    #status-msg { font-size: 0.9rem; color: #6b7280; }
+
+    /* ── Results ── */
+    #results-section { margin-top: 2rem; }
+    .results-meta {
+      display: flex; align-items: center; gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+    .results-meta h3 { font-size: 1rem; font-weight: 600; }
+    .meta-pill {
+      background: #eff6ff; color: #1d4ed8;
+      border-radius: 999px; padding: 0.25rem 0.75rem;
+      font-size: 0.8rem; font-weight: 600;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    /* ── School card ── */
+    .school-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,.08);
+      border-left: 4px solid transparent;
+      display: flex; flex-direction: column; gap: 0.75rem;
+    }
+    .school-card.match         { border-color: #16a34a; }
+    .school-card.safety        { border-color: #2563eb; }
+    .school-card.reach         { border-color: #d97706; }
+    .school-card.far-reach     { border-color: #dc2626; }
+    .school-card.gpa-match     { border-color: #16a34a; }
+    .school-card.gpa-borderline{ border-color: #d97706; }
+    .school-card.gpa-below     { border-color: #dc2626; }
+    .school-card.gpa-unknown   { border-color: #9ca3af; }
+
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+    .school-name { font-size: 1rem; font-weight: 700; color: #111827; line-height: 1.3; }
+    .school-location { font-size: 0.8rem; color: #6b7280; margin-top: 0.2rem; }
+
+    .fit-badge {
+      flex-shrink: 0;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .fit-badge.match     { background: #dcfce7; color: #15803d; }
+    .fit-badge.safety    { background: #dbeafe; color: #1d4ed8; }
+    .fit-badge.reach     { background: #fef3c7; color: #b45309; }
+    .fit-badge.far-reach { background: #fee2e2; color: #b91c1c; }
+
+    .card-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem 1rem;
+    }
+    .stat { display: flex; flex-direction: column; }
+    .stat-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; color: #9ca3af; font-weight: 600; }
+    .stat-value { font-size: 0.9rem; font-weight: 600; color: #111827; margin-top: 0.1rem; }
+
+    .badges-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .badge {
+      font-size: 0.72rem; font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+    .badge.guaranteed { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+    .badge.local      { background: #faf5ff; color: #7e22ce; border: 1px solid #e9d5ff; }
+    .badge.instate    { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .badge.gamble     { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+    .badge.warning    { background: #fefce8; color: #a16207; border: 1px solid #fde68a; }
+
+    /* GPA-only fit badges for test-optional schools */
+    .fit-badge.gpa-match      { background: #dcfce7; color: #15803d; }
+    .fit-badge.gpa-borderline { background: #fef3c7; color: #b45309; }
+    .fit-badge.gpa-below      { background: #fee2e2; color: #b91c1c; }
+    .fit-badge.gpa-unknown    { background: #f3f4f6; color: #6b7280; }
+
+    .section-header {
+      margin: 2rem 0 1rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .section-header h3 { font-size: 1rem; font-weight: 700; color: #1f2937; }
+    .section-tag {
+      font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+    .section-tag.sat      { background: #dbeafe; color: #1d4ed8; }
+    .section-tag.optional { background: #f3e8ff; color: #7e22ce; }
+    .section-divider { border: none; border-top: 1px solid #e5e7eb; margin: 1.5rem 0 0; }
+
+    .ownership-tag { font-size: 0.72rem; color: #6b7280; }
+
+    /* ── Error / empty ── */
+    .alert {
+      padding: 1rem 1.25rem; border-radius: 8px; font-size: 0.9rem;
+      background: #fee2e2; color: #991b1b; border: 1px solid #fecaca;
+    }
+    .empty { text-align: center; color: #9ca3af; padding: 3rem 0; font-size: 1rem; }
+
+    /* ── Spinner ── */
+    .spinner {
+      width: 20px; height: 20px;
+      border: 3px solid #bfdbfe;
+      border-top-color: #2563eb;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      display: inline-block; vertical-align: middle;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.5rem; }
+      .form-grid { grid-template-columns: 1fr; }
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>College Match Finder</h1>
+  <p>Enter your GPA and intended major to find best-fit colleges</p>
+</header>
+
+<div class="container">
+
+  <!-- Search form -->
+  <div class="search-card">
+    <h2>Your Profile</h2>
+    <form id="search-form">
+      <div class="form-grid">
+
+        <!-- SAT field: shown for Private / All, hidden for Public -->
+        <div class="form-group" id="sat-group">
+          <label for="sat">SAT Score <span style="color:#ef4444">*</span></label>
+          <input type="number" id="sat" name="sat" min="400" max="1600" step="10"
+                 placeholder="e.g. 1350" />
+        </div>
+
+        <div class="form-group">
+          <label for="major">Intended Major <span style="color:#ef4444">*</span></label>
+          <select id="major" name="major" required>
+            <option value="" disabled selected>Select a major…</option>
+            <optgroup label="Ultra-Competitive (+125 pts)">
+              <option value="computer-science">Computer Science</option>
+              <option value="cs-ai">CS – Artificial Intelligence</option>
+              <option value="cs-machine-learning">CS – Machine Learning</option>
+              <option value="nursing">Nursing</option>
+            </optgroup>
+            <optgroup label="Highly Competitive (+85 pts)">
+              <option value="electrical-engineering">Electrical Engineering</option>
+              <option value="mechanical-engineering">Mechanical Engineering</option>
+              <option value="chemical-engineering">Chemical Engineering</option>
+              <option value="civil-engineering">Civil Engineering</option>
+              <option value="biomedical-engineering">Biomedical Engineering</option>
+              <option value="biology">Biology</option>
+              <option value="biochemistry">Biochemistry</option>
+              <option value="business">Business</option>
+              <option value="finance">Finance</option>
+            </optgroup>
+            <optgroup label="Competitive (+35 pts)">
+              <option value="economics">Economics</option>
+              <option value="architecture">Architecture</option>
+              <option value="cognitive-science">Cognitive Science</option>
+              <option value="cognitive-science-ai-track">Cognitive Science – AI Track</option>
+              <option value="environmental-science">Environmental Science</option>
+              <option value="marketing">Marketing</option>
+              <option value="accounting">Accounting</option>
+              <option value="film">Film</option>
+            </optgroup>
+            <optgroup label="Standard (no adjustment)">
+              <option value="liberal-arts">Liberal Arts</option>
+              <option value="education">Education</option>
+              <option value="social-sciences">Social Sciences</option>
+              <option value="history">History</option>
+              <option value="english">English</option>
+              <option value="communications">Communications</option>
+              <option value="political-science">Political Science</option>
+              <option value="philosophy">Philosophy</option>
+              <option value="art">Art</option>
+              <option value="music">Music</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="schoolType">School Type</label>
+          <select id="schoolType" name="schoolType">
+            <option value="all">All schools</option>
+            <option value="public">Public universities only</option>
+            <option value="private">Private universities only</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="state">Your State</label>
+          <select id="state" name="state">
+            <option value="">All states</option>
+            <option>AL</option><option>AK</option><option>AZ</option><option>AR</option>
+            <option>CA</option><option>CO</option><option>CT</option><option>DE</option>
+            <option>FL</option><option>GA</option><option>HI</option><option>ID</option>
+            <option>IL</option><option>IN</option><option>IA</option><option>KS</option>
+            <option>KY</option><option>LA</option><option>ME</option><option>MD</option>
+            <option>MA</option><option>MI</option><option>MN</option><option>MS</option>
+            <option>MO</option><option>MT</option><option>NE</option><option>NV</option>
+            <option>NH</option><option>NJ</option><option>NM</option><option>NY</option>
+            <option>NC</option><option>ND</option><option>OH</option><option>OK</option>
+            <option>OR</option><option>PA</option><option>RI</option><option>SC</option>
+            <option>SD</option><option>TN</option><option>TX</option><option>UT</option>
+            <option>VT</option><option>VA</option><option>WA</option><option>WV</option>
+            <option>WI</option><option>WY</option><option>DC</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="zip">Zip Code</label>
+          <input type="text" id="zip" name="zip" maxlength="5" placeholder="e.g. 95014" />
+        </div>
+
+        <!-- GPA + AP Calc: shown for Public, hidden for Private -->
+        <div class="form-group" id="gpa-group">
+          <label for="gpa">Weighted GPA</label>
+          <input type="number" id="gpa" name="gpa" min="1.0" max="5.0" step="0.1"
+                 placeholder="e.g. 4.2" />
+        </div>
+
+        <div class="form-group" id="apCalc-group">
+          <label for="apCalc">AP Calculus Score</label>
+          <select id="apCalc" name="apCalc">
+            <option value="">Not taken / N/A</option>
+            <option value="5">5 — Excellent</option>
+            <option value="4">4 — Strong</option>
+            <option value="3">3 — Passing</option>
+            <option value="2">2 — Below passing</option>
+            <option value="1">1 — Lowest</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="limit">Max Results</label>
+          <input type="number" id="limit" name="limit" min="5" max="100" value="20" />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Results To</label>
+          <input type="email" id="email" name="email" placeholder="student@example.com" />
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-search" id="submit-btn">Find Colleges</button>
+        <button type="button" class="btn-clear" id="clear-btn">Clear</button>
+        <span id="status-msg"></span>
+      </div>
+    </form>
+  </div>
+
+  <!-- Results -->
+  <div id="results-section" style="display:none"></div>
+
+</div>
+
+<script>
+  const form      = document.getElementById('search-form');
+  const submitBtn = document.getElementById('submit-btn');
+  const clearBtn  = document.getElementById('clear-btn');
+  const statusMsg = document.getElementById('status-msg');
+  const resultsEl = document.getElementById('results-section');
+
+  let _lastStudentGPA = null;
+
+  const satGroup    = document.getElementById('sat-group');
+  const gpaGroup    = document.getElementById('gpa-group');
+  const apCalcGroup = document.getElementById('apCalc-group');
+  const schoolTypeSel = document.getElementById('schoolType');
+
+  function updateFormFields() {
+    const type  = schoolTypeSel.value;
+    const state = document.getElementById('state').value;
+    const isCAPublic = type === 'public' && state === 'CA';
+    const isPrivate  = type === 'private';
+
+    satGroup.style.display    = isCAPublic ? 'none' : '';
+    gpaGroup.style.display    = isPrivate  ? 'none' : '';
+    apCalcGroup.style.display = isPrivate  ? 'none' : '';
+  }
+
+  schoolTypeSel.addEventListener('change', updateFormFields);
+  document.getElementById('state').addEventListener('change', updateFormFields);
+  updateFormFields();
+
+  const ownershipLabel = { 1: 'Public', 2: 'Private Nonprofit', 3: 'Private For-Profit' };
+  const testPolicyLabel = { 1: 'Test Required', 2: 'Test Recommended', 3: 'Test Optional', 5: 'Test Considered' };
+  const fitLabel = {
+    match: 'Match', safety: 'Safety', reach: 'Reach', 'far-reach': 'Far Reach',
+    'gpa-match': 'GPA Match', 'gpa-borderline': 'GPA Borderline',
+    'gpa-below': 'GPA Below', 'gpa-unknown': 'GPA Unknown'
+  };
+
+  function gpaColor(school) {
+    if (_lastStudentGPA == null || school.gpaRequired == null) return '';
+    const gap = school.gpaRequired - _lastStudentGPA;
+    if (gap > 0.2) return 'color:#b91c1c;font-weight:700';
+    if (gap > 0)   return 'color:#b45309;font-weight:700';
+    return 'color:#15803d;font-weight:700';
+  }
+
+  function fmt(n, style = 'decimal') {
+    if (n == null) return '—';
+    return new Intl.NumberFormat('en-US', { style, maximumFractionDigits: 0,
+      ...(style === 'currency' ? { currency: 'USD' } : {}) }).format(n);
+  }
+
+  function pct(n) {
+    if (n == null) return '—';
+    return (n * 100).toFixed(1) + '%';
+  }
+
+  function renderCard(school) {
+    const fit = school.fit || 'far-reach';
+    const badges = (school.badges || []).map(b =>
+      `<span class="badge ${b.type}">${b.label}</span>`
+    ).join('');
+
+    return `
+      <div class="school-card ${fit}">
+        <div class="card-header">
+          <div>
+            <div class="school-name">${school.name}</div>
+            <div class="school-location">${school.city || ''}, ${school.state || ''} &nbsp;
+              <span class="ownership-tag">${ownershipLabel[school.ownership] || ''}</span>
+            </div>
+          </div>
+          <span class="fit-badge ${fit}">${fitLabel[fit]}</span>
+        </div>
+
+        <div class="card-stats">
+          <div class="stat">
+            <span class="stat-label">SAT Range</span>
+            <span class="stat-value">${school.satRange
+              ? school.satRange.low + ' – ' + school.satRange.high
+              : '—'}</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Admit Rate</span>
+            <span class="stat-value">${pct(school.admissionRate)}</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">GPA Required (Major)</span>
+            <span class="stat-value" style="${gpaColor(school)}">${school.gpaRequired != null ? school.gpaRequired.toFixed(1) : '—'}</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">In-State Tuition</span>
+            <span class="stat-value">${fmt(school.tuitionInState, 'currency')}</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Out-of-State Tuition</span>
+            <span class="stat-value">${fmt(school.tuitionOutOfState, 'currency')}</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Median Earnings (4yr)</span>
+            <span class="stat-value">${fmt(school.medianEarnings, 'currency')}</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Enrollment</span>
+            <span class="stat-value">${fmt(school.studentSize)}</span>
+          </div>
+        </div>
+
+        ${badges ? `<div class="badges-row">${badges}</div>` : ''}
+      </div>
+    `;
+  }
+
+  function renderResults(data) {
+    const { count, majorTier, results } = data;
+    const pills = [
+      `<span class="meta-pill">${count} schools found</span>`,
+      `<span class="meta-pill">Major tier: ${majorTier}</span>`
+    ].join('');
+
+    const cards = results.length
+      ? `<div class="cards-grid">${results.map(renderCard).join('')}</div>`
+      : '<div class="empty">No schools found. Try adjusting your filters.</div>';
+
+    resultsEl.innerHTML = `
+      <div class="results-meta">
+        <h3>Results</h3>${pills}
+      </div>
+      ${cards}
+    `;
+    resultsEl.style.display = 'block';
+    resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const sat        = document.getElementById('sat').value.trim();
+    const major      = document.getElementById('major').value;
+    const schoolType = document.getElementById('schoolType').value;
+    const state      = document.getElementById('state').value;
+    const zip        = document.getElementById('zip').value.trim();
+    const gpa        = document.getElementById('gpa').value.trim();
+    const apCalc     = document.getElementById('apCalc').value;
+    const limit      = document.getElementById('limit').value;
+    const email      = document.getElementById('email').value.trim();
+
+    const isCAPublic = schoolType === 'public' && state === 'CA';
+
+    if (!major) { statusMsg.textContent = 'Please select a major.'; return; }
+    if (!isCAPublic && !sat) { statusMsg.textContent = 'SAT score is required.'; return; }
+
+    _lastStudentGPA = gpa ? parseFloat(gpa) : null;
+
+    submitBtn.disabled = true;
+    statusMsg.innerHTML = '<span class="spinner"></span> Searching…';
+    resultsEl.style.display = 'none';
+
+    const params = new URLSearchParams({ major });
+    if (schoolType && schoolType !== 'all') params.set('schoolType', schoolType);
+    if (!isCAPublic && sat) params.set('sat', sat);
+    if (state)  params.set('state', state);
+    if (zip)    params.set('zip', zip);
+    if (gpa)    params.set('gpa', gpa);
+    if (apCalc) params.set('apCalc', apCalc);
+    if (limit)  params.set('limit', limit);
+    if (email)  params.set('email', email);
+
+    try {
+      const res  = await fetch(`/api/colleges/search?${params}`);
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      statusMsg.textContent = '';
+      renderResults(data);
+    } catch (err) {
+      statusMsg.textContent = '';
+      resultsEl.innerHTML = `<div class="alert">Error: ${err.message}</div>`;
+      resultsEl.style.display = 'block';
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+
+  clearBtn.addEventListener('click', () => {
+    form.reset();
+    resultsEl.style.display = 'none';
+    statusMsg.textContent = '';
+  });
+</script>
+</body>
+</html>

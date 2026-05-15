@@ -1,0 +1,98 @@
+{
+  "110635": {
+    "name": "UC Berkeley",
+    "impactedGPA": 4.5,
+    "generalGPA": 4.0,
+    "alwaysReach": true,
+    "note": "~3% admit rate for CS; even perfect stats are a gamble"
+  },
+  "110662": {
+    "name": "UCLA",
+    "impactedGPA": 4.5,
+    "generalGPA": 4.0,
+    "alwaysReach": true,
+    "note": "~4% admit rate for CS; classified as always-reach"
+  },
+  "110680": {
+    "name": "UC San Diego",
+    "impactedGPA": 4.2,
+    "generalGPA": 3.8,
+    "alwaysReach": false
+  },
+  "110644": {
+    "name": "UC Davis",
+    "impactedGPA": 4.1,
+    "generalGPA": 3.7,
+    "alwaysReach": false
+  },
+  "110705": {
+    "name": "UC Santa Barbara",
+    "impactedGPA": 4.1,
+    "generalGPA": 3.8,
+    "alwaysReach": false
+  },
+  "110653": {
+    "name": "UC Irvine",
+    "impactedGPA": 4.0,
+    "generalGPA": 3.7,
+    "alwaysReach": false
+  },
+  "110671": {
+    "name": "UC Riverside",
+    "impactedGPA": 3.8,
+    "generalGPA": 3.5,
+    "alwaysReach": false,
+    "note": "Higher acceptance rate among UCs; more accessible for impacted programs"
+  },
+  "110714": {
+    "name": "UC Santa Cruz",
+    "impactedGPA": 3.8,
+    "generalGPA": 3.5,
+    "alwaysReach": false
+  },
+  "445188": {
+    "name": "UC Merced",
+    "impactedGPA": 3.5,
+    "generalGPA": 3.2,
+    "alwaysReach": false,
+    "note": "Newest UC campus; most accessible UC for impacted programs"
+  },
+  "122755": {
+    "name": "San Jose State University",
+    "impactedGPA": 4.2,
+    "generalGPA": 3.3,
+    "alwaysReach": false,
+    "note": "CS/Engineering are highly impacted due to Silicon Valley location"
+  },
+  "110422": {
+    "name": "Cal Poly San Luis Obispo",
+    "impactedGPA": 4.2,
+    "generalGPA": 3.8,
+    "alwaysReach": false,
+    "note": "Engineering and CS are impacted; strong polytechnic reputation"
+  },
+  "110413": {
+    "name": "Cal Poly Pomona",
+    "impactedGPA": 3.8,
+    "generalGPA": 3.3,
+    "alwaysReach": false
+  },
+  "110556": {
+    "name": "Cal State Fullerton",
+    "impactedGPA": 3.5,
+    "generalGPA": 3.0,
+    "alwaysReach": false
+  },
+  "110608": {
+    "name": "Cal State Long Beach",
+    "impactedGPA": 3.7,
+    "generalGPA": 3.2,
+    "alwaysReach": false
+  },
+  "110659": {
+    "name": "Cal State Northridge",
+    "impactedGPA": 3.3,
+    "generalGPA": 3.0,
+    "alwaysReach": false
+  }
+}

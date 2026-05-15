@@ -1,0 +1,57 @@
+{
+  "ultra": {
+    "label": "Ultra-Competitive",
+    "satAdjustment": 125,
+    "majors": [
+      "computer-science",
+      "nursing",
+      "cs-ai",
+      "cs-machine-learning"
+    ]
+  },
+  "high": {
+    "label": "Highly Competitive",
+    "satAdjustment": 85,
+    "majors": [
+      "electrical-engineering",
+      "mechanical-engineering",
+      "chemical-engineering",
+      "civil-engineering",
+      "biomedical-engineering",
+      "business",
+      "finance",
+      "biology",
+      "biochemistry"
+    ]
+  },
+  "competitive": {
+    "label": "Competitive",
+    "satAdjustment": 35,
+    "majors": [
+      "economics",
+      "architecture",
+      "film",
+      "cognitive-science",
+      "cognitive-science-ai-track",
+      "marketing",
+      "accounting",
+      "environmental-science"
+    ]
+  },
+  "standard": {
+    "label": "Standard",
+    "satAdjustment": 0,
+    "majors": [
+      "liberal-arts",
+      "education",
+      "social-sciences",
+      "history",
+      "english",
+      "communications",
+      "political-science",
+      "philosophy",
+      "art",
+      "music"
+    ]
+  }
+}

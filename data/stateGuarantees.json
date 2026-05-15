@@ -1,0 +1,50 @@
+{
+  "TX": {
+    "label": "Texas Top 6% Guaranteed Admission",
+    "trigger": "Top 6% of high school graduating class",
+    "type": "statutory",
+    "note": "Auto-admitted to any Texas public university"
+  },
+  "CO": {
+    "label": "Colorado Guaranteed Admission",
+    "trigger": "Meets GPA + test score thresholds",
+    "type": "statutory",
+    "note": "Guaranteed admission statute at public universities"
+  },
+  "IL": {
+    "label": "Illinois Top 10% Guaranteed Admission",
+    "trigger": "Top 10% of graduating class + minimum ACT/SAT",
+    "type": "statutory",
+    "note": "Applies to Illinois public universities"
+  },
+  "CA": {
+    "label": "UC Statewide Guarantee Eligible",
+    "trigger": "Top 9% statewide OR top 9% of local high school class (ELC pathway)",
+    "type": "regents",
+    "note": "Guaranteed a UC campus spot somewhere, not necessarily the campus of choice"
+  },
+  "AZ": {
+    "label": "Arizona Guaranteed Admission",
+    "trigger": "Minimum 3.0 GPA or top 25th percentile of high school class",
+    "type": "regents",
+    "note": "Applies to Arizona state public universities"
+  },
+  "ID": {
+    "label": "Idaho Direct Admissions",
+    "trigger": "Minimum 3.0 GPA + qualifying SAT score",
+    "type": "regents",
+    "note": "Auto-notified for all 8 Idaho public universities"
+  },
+  "KS": {
+    "label": "Kansas Guaranteed Admission",
+    "trigger": "1060 SAT + 2.25 GPA (KU requires 1060 SAT + 3.25 GPA)",
+    "type": "regents",
+    "note": "Applies to most Kansas state universities"
+  },
+  "MS": {
+    "label": "Mississippi Guaranteed Admission",
+    "trigger": "Meets State Board of Education criteria",
+    "type": "regents",
+    "note": "Applies to Mississippi public universities"
+  }
+}

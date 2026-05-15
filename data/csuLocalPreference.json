@@ -1,0 +1,32 @@
+{
+  "SDSU": {
+    "campus": "San Diego State University",
+    "localArea": ["San Diego County south of SR-56", "Imperial County"],
+    "note": "~10% of applicants are local, make up ~33% of admits",
+    "localZips": []
+  },
+  "CSULB": {
+    "campus": "California State University, Long Beach",
+    "localArea": "Defined by high school of graduation — specific HS list",
+    "note": "Heavy local preference; same boundaries for freshmen and transfers",
+    "localZips": []
+  },
+  "CSULA": {
+    "campus": "California State University, Los Angeles",
+    "localArea": "High schools in local service area",
+    "note": "Military veterans get local preference regardless of HS attended",
+    "localZips": []
+  },
+  "CSUF": {
+    "campus": "California State University, Fullerton",
+    "localArea": "Orange County and surrounding area",
+    "note": "Strong local preference for Orange County residents",
+    "localZips": []
+  },
+  "SJSU": {
+    "campus": "San Jose State University",
+    "localArea": "Santa Clara County and surrounding Bay Area",
+    "note": "Local preference for Silicon Valley area students",
+    "localZips": []
+  }
+}

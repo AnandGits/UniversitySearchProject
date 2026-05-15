@@ -1,0 +1,5 @@
+{
+  "TX": { "maxOutOfState": 0.25, "note": "75% of offers must go to in-state applicants by law" },
+  "CO": { "maxOutOfState": 0.45, "note": "Public institutions capped at 45% OOS incoming class" },
+  "CA": { "maxOutOfState": null, "note": "No hard cap but CSU has local preference mandate; UC has informal caps" }
+}
