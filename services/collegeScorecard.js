@@ -18,26 +18,29 @@ const FIELDS = [
   'latest.cost.tuition.in_state',
   'latest.cost.tuition.out_of_state',
   'latest.earnings.4_yrs_after_completion.median_earnings',
-  'latest.student.size'
+  'latest.student.size',
+  'latest.programs.cip_4_digit'
 ].join(',');
 
 const ownershipMap = { public: 1, private: 2 };
 
-// schoolType: 'all' | 'public' | 'private'
-export async function searchColleges({ state, limit = 20, schoolType = 'all' }) {
-  const cacheKey = `search:${state || 'all'}:${limit}:${schoolType}`;
+// schoolType: 'public' | 'private'
+export async function searchColleges({ state, limit = 20, schoolType = 'public', cipCode = null }) {
+  const cacheKey = `search:${state}:${limit}:${schoolType}:${cipCode || 'any'}`;
   const cached = get(cacheKey);
   if (cached) return cached;
 
   const params = new URLSearchParams({
     api_key: process.env.COLLEGE_SCORECARD_API_KEY,
     fields: FIELDS,
-    per_page: Math.min(limit * 2, 100)
+    per_page: cipCode ? 100 : Math.min(limit * 2, 100)
   });
+
 
   const isCAPublic = schoolType === 'public' && state === 'CA';
   if (isCAPublic) {
-    // CA public: no SAT filter, sort by admission rate (avoids cross-state bleed from null SAT data)
+    // CA public: no SAT filter, sort by admission rate; require bachelor's+ to exclude community colleges
+    params.set('school.degrees_awarded.predominant__range', '3..');
     params.set('_sort', 'latest.admissions.admission_rate.overall:asc');
   } else {
     // All other cases (private, non-CA public, all): filter and sort by SAT
@@ -60,7 +63,15 @@ export async function searchColleges({ state, limit = 20, schoolType = 'all' }) 
   const json = await res.json();
   console.log(`[CollegeScorecard] returned ${json.results?.length ?? 0} / ${json.metadata?.total ?? '?'} total`);
 
-  const schools = json.results.map(mapSchool).slice(0, limit);
+  let rawResults = json.results;
+  if (cipCode) {
+    rawResults = rawResults.filter(raw =>
+      (raw['latest.programs.cip_4_digit'] || []).some(p => p.code === cipCode)
+    );
+    console.log(`[CollegeScorecard] after CIP ${cipCode} filter: ${rawResults.length} schools`);
+  }
+
+  const schools = rawResults.map(mapSchool).slice(0, limit);
   console.log(`[CollegeScorecard] states: ${[...new Set(schools.map(s => s.state))].join(', ')}`);
 
   set(cacheKey, schools, 3600);

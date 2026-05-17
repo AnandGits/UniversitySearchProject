@@ -1,6 +1,12 @@
 import express from 'express';
+import { readFileSync } from 'fs';
+import { fileURLToPath } from 'url';
+import { dirname, join } from 'path';
 import { searchColleges } from '../services/collegeScorecard.js';
 import { getMajorTier } from '../services/majorService.js';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const majorToCIP = JSON.parse(readFileSync(join(__dirname, '../data/majorToCIP.json'), 'utf8'));
 import { computeFitScore, computeGPAFit } from '../services/fitScoreService.js';
 import { getAdmissionBadges } from '../services/preferenceService.js';
 import { sendResultsEmail } from '../services/notifyService.js';
@@ -13,6 +19,7 @@ router.get('/search', async (req, res) => {
   const { sat, major, state, zip, limit = '20', email, gpa, apCalc, schoolType = 'all' } = req.query;
 
   if (!major) return res.status(400).json({ error: 'major is required' });
+  if (!state) return res.status(400).json({ error: 'state is required' });
 
   const isPublic      = schoolType === 'public' && state === 'CA';
   const studentGPA    = gpa    ? parseFloat(gpa)     : null;
@@ -30,7 +37,8 @@ router.get('/search', async (req, res) => {
   }
 
   try {
-    const schools  = await searchColleges({ state, limit: parseInt(limit, 10), schoolType });
+    const cipCode  = majorToCIP[major] ?? null;
+    const schools  = await searchColleges({ state, limit: parseInt(limit, 10), schoolType, cipCode });
     const tierInfo = getMajorTier(major);
 
     const results = schools

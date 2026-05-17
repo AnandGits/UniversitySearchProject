@@ -275,9 +275,9 @@
         </div>
 
         <div class="form-group">
-          <label for="state">Your State</label>
-          <select id="state" name="state">
-            <option value="">All states</option>
+          <label for="state">Your State <span style="color:#ef4444">*</span></label>
+          <select id="state" name="state" required>
+            <option value="" disabled selected>Select a state…</option>
             <option>AL</option><option>AK</option><option>AZ</option><option>AR</option>
             <option>CA</option><option>CO</option><option>CT</option><option>DE</option>
             <option>FL</option><option>GA</option><option>HI</option><option>ID</option>
@@ -491,6 +491,7 @@
     const isCAPublic = schoolType === 'public' && state === 'CA';
 
     if (!major) { statusMsg.textContent = 'Please select a major.'; return; }
+    if (!state) { statusMsg.textContent = 'Please select a state.'; return; }
     if (!isCAPublic && !sat) { statusMsg.textContent = 'SAT score is required.'; return; }
 
     _lastStudentGPA = gpa ? parseFloat(gpa) : null;

@@ -85,9 +85,17 @@
   },
   "110608": {
     "name": "Cal State Long Beach",
-    "impactedGPA": 3.7,
-    "generalGPA": 3.2,
-    "alwaysReach": false
+    "impactedGPA": 4.0,
+    "generalGPA": 3.3,
+    "alwaysReach": false,
+    "note": "CS/Engineering impacted; competitive similar to SJSU"
+  },
+  "122897": {
+    "name": "San Diego State University",
+    "impactedGPA": 4.0,
+    "generalGPA": 3.3,
+    "alwaysReach": false,
+    "note": "CS/Engineering impacted; highly competitive for a CSU"
   },
   "110659": {
     "name": "Cal State Northridge",
