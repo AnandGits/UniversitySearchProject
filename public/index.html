@@ -409,7 +409,9 @@
       <div class="school-card ${fit}">
         <div class="card-header">
           <div>
-            <div class="school-name">${school.name}</div>
+            <div class="school-name">${school.website
+              ? `<a href="${school.website}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;border-bottom:1px solid #93c5fd">${school.name}</a>`
+              : school.name}</div>
             <div class="school-location">${school.city || ''}, ${school.state || ''} &nbsp;
               <span class="ownership-tag">${ownershipLabel[school.ownership] || ''}</span>
             </div>

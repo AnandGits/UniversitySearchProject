@@ -19,7 +19,8 @@ const FIELDS = [
   'latest.cost.tuition.out_of_state',
   'latest.earnings.4_yrs_after_completion.median_earnings',
   'latest.student.size',
-  'latest.programs.cip_4_digit'
+  'latest.programs.cip_4_digit',
+  'school.school_url'
 ].join(',');
 
 const ownershipMap = { public: 1, private: 2 };
@@ -101,6 +102,7 @@ function mapSchool(raw) {
     tuitionInState:    raw['latest.cost.tuition.in_state'],
     tuitionOutOfState: raw['latest.cost.tuition.out_of_state'],
     medianEarnings:    raw['latest.earnings.4_yrs_after_completion.median_earnings'],
-    studentSize:       raw['latest.student.size']
+    studentSize:       raw['latest.student.size'],
+    website:           raw['school.school_url'] ? `https://${raw['school.school_url']}` : null
   };
 }

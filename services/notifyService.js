@@ -16,7 +16,7 @@ function buildResultsHTML(results, query) {
 
   const rows = results.slice(0, 15).map(r => `
     <tr>
-      <td style="padding:10px 8px;border-bottom:1px solid #eee">${r.name}</td>
+      <td style="padding:10px 8px;border-bottom:1px solid #eee">${r.website ? `<a href="${r.website}" target="_blank" rel="noopener noreferrer" style="color:#2563eb;text-decoration:none">${r.name}</a>` : r.name}</td>
       <td style="padding:10px 8px;border-bottom:1px solid #eee">${r.state}</td>
       <td style="padding:10px 8px;border-bottom:1px solid #eee">
         <span style="background:${fitColors[r.fit]};color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;text-transform:capitalize">${r.fit}</span>
