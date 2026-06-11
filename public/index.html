@@ -190,6 +190,252 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
+    /* ── Page nav tabs ── */
+    .page-nav {
+      background: #1e3a8a;
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      padding: 0 1.5rem;
+    }
+    .page-tab {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,.65);
+      padding: 0.85rem 1.75rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: color .15s, border-color .15s;
+    }
+    .page-tab:hover { color: #fff; }
+    .page-tab.active { color: #fff; border-bottom-color: #60a5fa; }
+
+    /* ── GPA Calculator ── */
+    .grade-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .grade-tab {
+      background: #f1f5f9;
+      border: none;
+      padding: 0.5rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #64748b;
+      cursor: pointer;
+      transition: background .15s, color .15s;
+    }
+    .grade-tab.active { background: #2563eb; color: #fff; }
+
+    .semester-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 700px) { .semester-grid { grid-template-columns: 1fr; } }
+
+    .semester-panel {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+    .semester-panel h3 { font-size: 0.85rem; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; }
+
+    .course-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto auto auto;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.6rem;
+      padding: 0.5rem 0.6rem;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+    }
+    .course-row.excluded { opacity: .55; }
+    .course-row input[type="text"] {
+      border: none;
+      outline: none;
+      font-size: 0.875rem;
+      color: #111827;
+      width: 100%;
+      min-width: 0;
+      background: transparent;
+    }
+    .course-row input[type="text"]::placeholder { color: #9ca3af; }
+
+    .cat-select {
+      font-size: 0.78rem;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 0.2rem 0.4rem;
+      color: #374151;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .honors-btn {
+      border-radius: 6px;
+      padding: 0.3rem 0.7rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all .15s;
+    }
+    .honors-btn.honors-off {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #94a3b8;
+    }
+    .honors-btn.honors-off:hover { background: #e2e8f0; color: #475569; }
+    .honors-btn.honors-on {
+      background: #fef3c7;
+      border: 1px solid #fbbf24;
+      color: #92400e;
+    }
+    .honors-btn.honors-on:hover { background: #fde68a; }
+
+    .grade-btns {
+      display: flex;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .grade-btns button {
+      border: 1px solid #d1d5db;
+      background: #fff;
+      color: #374151;
+      width: 26px;
+      height: 26px;
+      border-radius: 5px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .1s, color .1s;
+    }
+    .grade-btns button.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .grade-btns button[data-grade="D"].active,
+    .grade-btns button[data-grade="F"].active { background: #9ca3af; border-color: #9ca3af; }
+
+    .btn-remove-course {
+      background: none;
+      border: none;
+      color: #d1d5db;
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+      padding: 0 2px;
+      flex-shrink: 0;
+    }
+    .btn-remove-course:hover { color: #ef4444; }
+
+    .btn-add-course {
+      background: none;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      color: #64748b;
+      font-size: 0.8rem;
+      padding: 0.4rem 0.75rem;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 0.25rem;
+    }
+    .btn-add-course:hover { background: #f1f5f9; }
+
+    .excluded-badge {
+      font-size: 0.68rem;
+      color: #9ca3af;
+      background: #f3f4f6;
+      border-radius: 4px;
+      padding: 1px 5px;
+      white-space: nowrap;
+    }
+
+    /* ── GPA Results panel ── */
+    .gpa-results-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,.08);
+      margin-top: 1.25rem;
+    }
+    .gpa-results-card h2 { font-size: 1rem; font-weight: 600; color: #374151; margin-bottom: 1.25rem; }
+    .gpa-values {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 500px) { .gpa-values { grid-template-columns: 1fr; } }
+    .gpa-box {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .gpa-box-label { font-size: 0.72rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+    .gpa-box-value { font-size: 2rem; font-weight: 800; color: #1e3a8a; line-height: 1; }
+    .gpa-box-value.empty { color: #d1d5db; font-size: 1.5rem; }
+    .honors-indicator {
+      font-size: 0.85rem;
+      color: #374151;
+      padding: 0.6rem 1rem;
+      background: #f8fafc;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .honors-bar {
+      flex: 1;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 3px;
+      min-width: 60px;
+    }
+    .honors-bar-fill { height: 100%; border-radius: 3px; transition: width .3s; }
+
+    /* ── Email GPA section ── */
+    .email-gpa-row {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      margin-top: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .email-gpa-row input {
+      flex: 1;
+      min-width: 200px;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: #111827;
+    }
+    .email-gpa-row input:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,.15); }
+    .btn-email-gpa {
+      background: #7c3aed;
+      color: white;
+      border: none;
+      padding: 0.65rem 1.5rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .15s;
+    }
+    .btn-email-gpa:hover { background: #6d28d9; }
+    .btn-email-gpa:disabled { background: #c4b5fd; cursor: not-allowed; }
+    #gpa-email-status { font-size: 0.875rem; color: #6b7280; }
+
     @media (max-width: 600px) {
       header h1 { font-size: 1.5rem; }
       .form-grid { grid-template-columns: 1fr; }
@@ -201,8 +447,13 @@
 
 <header>
   <h1>College Match Finder</h1>
-  <p>Enter your GPA and intended major to find best-fit colleges</p>
+  <p>Find best-fit colleges and calculate your GPA</p>
 </header>
+
+<nav class="page-nav">
+  <button class="page-tab active" id="tab-gpa" onclick="showTab('gpa')">GPA Calculator</button>
+  <button class="page-tab" id="tab-colleges" onclick="showTab('colleges')">College Finder</button>
+</nav>
 
 <div class="container">
 
@@ -340,6 +591,63 @@
 
   <!-- Results -->
   <div id="results-section" style="display:none"></div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     GPA CALCULATOR SECTION
+════════════════════════════════════════════════════════════ -->
+<div id="gpa-page" class="container" style="display:none">
+
+  <div class="search-card">
+    <h2>GPA Calculator <a href="https://admission.universityofcalifornia.edu/admission-requirements/first-year-requirements/gpa-requirement.html" target="_blank" rel="noopener noreferrer" style="font-size:0.78rem;font-weight:400;color:#2563eb;margin-left:0.5rem">UC GPA rules ↗</a></h2>
+
+    <p style="font-size:0.82rem;color:#6b7280;background:#f8fafc;border-left:3px solid #93c5fd;padding:0.5rem 0.75rem;border-radius:0 6px 6px 0;margin-bottom:1.25rem">
+      <strong style="color:#374151">Note:</strong> UC and CSU GPA only use 10th and 11th grade courses. You can skip 9th grade — it counts toward Unweighted and Weighted GPA only.
+    </p>
+
+    <!-- Grade level tabs -->
+    <div class="grade-tabs">
+      <button class="grade-tab active" id="gtab-9"  onclick="setGradeTab('9')">9th Grade</button>
+      <button class="grade-tab"        id="gtab-10" onclick="setGradeTab('10')">10th Grade</button>
+      <button class="grade-tab"        id="gtab-11" onclick="setGradeTab('11')">11th Grade</button>
+    </div>
+
+    <!-- Semester panels (rendered by JS) -->
+    <div id="grade-panels"></div>
+  </div>
+
+  <!-- Live results -->
+  <div class="gpa-results-card">
+    <h2>Your GPA Results <span style="font-size:0.8rem;font-weight:400;color:#9ca3af">(updates live)</span></h2>
+    <div class="gpa-values">
+      <div class="gpa-box">
+        <div class="gpa-box-label">Unweighted GPA</div>
+        <div class="gpa-box-value" id="val-uw">—</div>
+      </div>
+      <div class="gpa-box">
+        <div class="gpa-box-label">Weighted GPA</div>
+        <div class="gpa-box-value" id="val-w">—</div>
+      </div>
+      <div class="gpa-box">
+        <div class="gpa-box-label">UC GPA (Capped)</div>
+        <div class="gpa-box-value" id="val-uc">—</div>
+      </div>
+    </div>
+    <div class="honors-indicator">
+      <span style="font-weight:600">Honors pts used:</span>
+      <span id="honors-label" style="font-weight:700;color:#15803d">0 / 8</span>
+      <div class="honors-bar"><div class="honors-bar-fill" id="honors-bar-fill" style="width:0%;background:#15803d"></div></div>
+      <span id="honors-breakdown" style="color:#9ca3af;font-size:0.78rem">(10th: 0/4 &nbsp;|&nbsp; 11th: 0)</span>
+    </div>
+
+    <!-- Email results -->
+    <div class="email-gpa-row">
+      <input type="email" id="gpa-email-input" placeholder="Email results to…" />
+      <button class="btn-email-gpa" id="btn-send-gpa" onclick="sendGPAEmail()">Email My Results</button>
+      <span id="gpa-email-status"></span>
+    </div>
+  </div>
 
 </div>
 
@@ -532,6 +840,272 @@
     resultsEl.style.display = 'none';
     statusMsg.textContent = '';
   });
+</script>
+
+<script>
+/* ================================================================
+   PAGE TAB SWITCHER
+================================================================ */
+function showTab(tab) {
+  const isGPA = tab === 'gpa';
+  document.getElementById('gpa-page').style.display      = isGPA ? '' : 'none';
+  document.querySelector('.container').style.display     = isGPA ? 'none' : '';
+  document.getElementById('tab-gpa').classList.toggle('active',  isGPA);
+  document.getElementById('tab-colleges').classList.toggle('active', !isGPA);
+}
+
+showTab('gpa');
+
+/* ================================================================
+   GPA CALCULATOR
+================================================================ */
+const SUBJECT_CATEGORIES = [
+  { value: 'english',  label: 'English (B)',                    ag: true  },
+  { value: 'math',     label: 'Mathematics (C)',                 ag: true  },
+  { value: 'science',  label: 'Laboratory Science (D)',          ag: true  },
+  { value: 'history',  label: 'History / Social Science (A)',    ag: true  },
+  { value: 'language', label: 'Language Other Than English (E)', ag: true  },
+  { value: 'arts',     label: 'Visual & Performing Arts (F)',    ag: true  },
+  { value: 'elective', label: 'College-Prep Elective (G)',       ag: true  },
+  { value: 'pe',       label: 'Physical Education',              ag: false },
+  { value: 'health',   label: 'Health',                          ag: false },
+  { value: 'other',    label: 'Other (non-academic)',            ag: false },
+];
+
+const AG_SET      = new Set(SUBJECT_CATEGORIES.filter(c => c.ag).map(c => c.value));
+const EXCL_SET    = new Set(['pe', 'health', 'other']);
+const BASE_POINTS = { A: 4, B: 3, C: 2 };
+
+let gpaState = {
+  activeGrade: '9',
+  courses: [],        // { id, name, subjectCategory, gradeLevel, semester, isHonors, grade }
+};
+
+let gpaLastResults = null;
+
+function uid() { return Math.random().toString(36).slice(2); }
+
+function addCourse(gradeLevel, semester) {
+  gpaState.courses.push({
+    id: uid(), name: '', subjectCategory: 'english',
+    gradeLevel, semester, isHonors: false, grade: 'A',
+  });
+  renderGradePanel();
+  recalculate();
+}
+
+function removeCourse(id) {
+  gpaState.courses = gpaState.courses.filter(c => c.id !== id);
+  renderGradePanel();
+  recalculate();
+}
+
+function updateCourse(id, field, value) {
+  const c = gpaState.courses.find(c => c.id === id);
+  if (!c) return;
+  c[field] = value;
+
+  if (field === 'subjectCategory') {
+    renderGradePanel();   // needs full re-render for excluded badge logic
+  } else if (field === 'grade') {
+    const row = document.getElementById(`row-${id}`);
+    if (row) {
+      row.querySelectorAll('.grade-btns button').forEach(btn =>
+        btn.classList.toggle('active', btn.dataset.grade === value)
+      );
+      const isExcl = EXCL_SET.has(c.subjectCategory) || BASE_POINTS[value] == null;
+      row.classList.toggle('excluded', isExcl);
+    }
+  } else if (field === 'isHonors') {
+    const row = document.getElementById(`row-${id}`);
+    if (row) {
+      const btn = row.querySelector('.honors-btn');
+      if (btn) {
+        btn.className = `honors-btn ${value ? 'honors-on' : 'honors-off'}`;
+        btn.textContent = value ? '★ Honors/AP' : 'Standard';
+        btn.onclick = () => updateCourse(id, 'isHonors', !value);
+      }
+    }
+  }
+
+  recalculate();
+}
+
+function setGradeTab(grade) {
+  gpaState.activeGrade = grade;
+  ['9','10','11'].forEach(g => {
+    document.getElementById(`gtab-${g}`).classList.toggle('active', g === grade);
+  });
+  renderGradePanel();
+}
+
+function renderGradePanel() {
+  const g  = gpaState.activeGrade;
+  const el = document.getElementById('grade-panels');
+
+  const renderSemester = (semester) => {
+    const label   = semester === 'fall' ? 'Fall Semester' : 'Spring Semester';
+    const courses = gpaState.courses.filter(c => c.gradeLevel === g && c.semester === semester);
+
+    const rows = courses.map(c => {
+      const isExcl = EXCL_SET.has(c.subjectCategory);
+      const base   = BASE_POINTS[c.grade];
+      const isDorF = base == null;
+      const showExcl = isExcl || isDorF;
+
+      const catOpts = SUBJECT_CATEGORIES.map(s =>
+        `<option value="${s.value}" ${s.value === c.subjectCategory ? 'selected' : ''}>${s.label}</option>`
+      ).join('');
+
+      const gradesBtns = ['A','B','C','D','F'].map(gr =>
+        `<button type="button" data-grade="${gr}" class="${c.grade === gr ? 'active' : ''}"
+          onclick="updateCourse('${c.id}','grade','${gr}')">${gr}</button>`
+      ).join('');
+
+      return `
+        <div class="course-row ${showExcl ? 'excluded' : ''}" id="row-${c.id}">
+          <input type="text" value="${c.name}" placeholder="Course name (optional)"
+            oninput="updateCourse('${c.id}','name',this.value)" />
+          <select class="cat-select" onchange="updateCourse('${c.id}','subjectCategory',this.value)">${catOpts}</select>
+          <button type="button" class="honors-btn ${c.isHonors ? 'honors-on' : 'honors-off'}"
+            onclick="updateCourse('${c.id}','isHonors',${!c.isHonors})">
+            ${c.isHonors ? '★ Honors/AP' : 'Standard'}
+          </button>
+          <div class="grade-btns">${gradesBtns}</div>
+          ${showExcl
+            ? `<span class="excluded-badge">${isDorF ? 'excluded' : 'not counted'}</span>`
+            : `<button type="button" class="btn-remove-course" onclick="removeCourse('${c.id}')" title="Remove">✕</button>`}
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div class="semester-panel">
+        <h3>${label}</h3>
+        ${rows}
+        <button type="button" class="btn-add-course" onclick="addCourse('${g}','${semester}')">+ Add Course</button>
+      </div>
+    `;
+  };
+
+  el.innerHTML = `<div class="semester-grid">${renderSemester('fall')}${renderSemester('spring')}</div>`;
+}
+
+function calculateGPAs(courses) {
+  let uwPoints = 0, wPoints = 0, uwCount = 0;
+
+  for (const c of courses) {
+    if (EXCL_SET.has(c.subjectCategory)) continue;
+    const base = BASE_POINTS[c.grade];
+    if (base == null) continue;
+    uwPoints += base;
+    wPoints  += base + (c.isHonors ? 1 : 0);
+    uwCount++;
+  }
+
+  const unweightedGPA = uwCount > 0 ? uwPoints / uwCount : null;
+  const weightedGPA   = uwCount > 0 ? wPoints  / uwCount : null;
+
+  // UC GPA: 10th + 11th, A-G only, honors cap 8 (max 4 from 10th)
+  let ucPoints = 0, ucCount = 0, hon10 = 0, hon11 = 0;
+
+  const ucCourses = courses.filter(c =>
+    !EXCL_SET.has(c.subjectCategory) &&
+    AG_SET.has(c.subjectCategory) &&
+    (c.gradeLevel === '10' || c.gradeLevel === '11') &&
+    BASE_POINTS[c.grade] != null
+  );
+
+  for (const c of ucCourses) {
+    const base = BASE_POINTS[c.grade];
+    ucPoints += base;
+    ucCount++;
+    if (c.isHonors) {
+      if (c.gradeLevel === '10' && hon10 < 4 && hon10 + hon11 < 8) {
+        ucPoints++; hon10++;
+      } else if (c.gradeLevel === '11' && hon10 + hon11 < 8) {
+        ucPoints++; hon11++;
+      }
+    }
+  }
+
+  const ucGPA = ucCount > 0 ? ucPoints / ucCount : null;
+
+  return {
+    unweightedGPA: unweightedGPA != null ? parseFloat(unweightedGPA.toFixed(2)) : null,
+    weightedGPA:   weightedGPA   != null ? parseFloat(weightedGPA.toFixed(2))   : null,
+    ucGPA:         ucGPA         != null ? parseFloat(ucGPA.toFixed(2))          : null,
+    honorsUsed:    { tenth: hon10, eleventh: hon11, total: hon10 + hon11 },
+    courseCounts:  { total: uwCount, ucEligible: ucCount },
+  };
+}
+
+function recalculate() {
+  const r = calculateGPAs(gpaState.courses);
+  gpaLastResults = r;
+
+  const fmt = (v) => v != null ? v.toFixed(2) : '—';
+
+  document.getElementById('val-uw').textContent = fmt(r.unweightedGPA);
+  document.getElementById('val-w').textContent  = fmt(r.weightedGPA);
+  document.getElementById('val-uc').textContent = fmt(r.ucGPA);
+
+  ['val-uw','val-w','val-uc'].forEach(id => {
+    const el = document.getElementById(id);
+    el.className = 'gpa-box-value' + (el.textContent === '—' ? ' empty' : '');
+  });
+
+  const total = r.honorsUsed.total;
+  const pct   = Math.min(total / 8 * 100, 100);
+  const color = total >= 8 ? '#dc2626' : total >= 6 ? '#d97706' : '#15803d';
+
+  document.getElementById('honors-label').textContent = `${total} / 8`;
+  document.getElementById('honors-label').style.color = color;
+  document.getElementById('honors-bar-fill').style.width      = pct + '%';
+  document.getElementById('honors-bar-fill').style.background = color;
+  document.getElementById('honors-breakdown').textContent =
+    `(10th: ${r.honorsUsed.tenth}/4  |  11th: ${r.honorsUsed.eleventh})`;
+}
+
+async function sendGPAEmail() {
+  const email = document.getElementById('gpa-email-input').value.trim();
+  const status = document.getElementById('gpa-email-status');
+  const btn    = document.getElementById('btn-send-gpa');
+
+  if (!email) { status.textContent = 'Please enter an email address.'; return; }
+  if (!gpaLastResults || (gpaLastResults.unweightedGPA == null && gpaLastResults.weightedGPA == null)) {
+    status.textContent = 'Add some courses first.'; return;
+  }
+
+  btn.disabled = true;
+  status.innerHTML = '<span class="spinner"></span> Sending…';
+
+  try {
+    const res = await fetch('/api/gpa/email', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, ...gpaLastResults }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+    status.textContent = 'Sent! Check your inbox.';
+    status.style.color = '#15803d';
+  } catch (err) {
+    status.textContent = 'Error: ' + err.message;
+    status.style.color = '#dc2626';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// Initialize with a few empty course rows on each grade
+['9','10','11'].forEach(g => {
+  addCourse(g, 'fall');
+  addCourse(g, 'spring');
+});
+// Show the 9th grade panel first
+renderGradePanel();
+recalculate();
 </script>
 </body>
 </html>
