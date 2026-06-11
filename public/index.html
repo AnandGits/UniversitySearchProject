@@ -237,7 +237,7 @@
       gap: 1.25rem;
       margin-bottom: 1.25rem;
     }
-    @media (max-width: 700px) { .semester-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 550px) { .semester-grid { grid-template-columns: 1fr; } }
 
     .semester-panel {
       background: #f8fafc;
@@ -302,26 +302,20 @@
     }
     .honors-btn.honors-on:hover { background: #fde68a; }
 
-    .grade-btns {
-      display: flex;
-      gap: 2px;
-      flex-shrink: 0;
-    }
-    .grade-btns button {
+    .grade-select {
       border: 1px solid #d1d5db;
-      background: #fff;
-      color: #374151;
-      width: 26px;
-      height: 26px;
-      border-radius: 5px;
-      font-size: 0.75rem;
+      border-radius: 6px;
+      padding: 0.25rem 0.4rem;
+      font-size: 0.82rem;
       font-weight: 700;
+      color: #374151;
+      background: #fff;
       cursor: pointer;
-      transition: background .1s, color .1s;
+      flex-shrink: 0;
+      appearance: none;
+      text-align: center;
+      width: 52px;
     }
-    .grade-btns button.active { background: #2563eb; color: #fff; border-color: #2563eb; }
-    .grade-btns button[data-grade="D"].active,
-    .grade-btns button[data-grade="F"].active { background: #9ca3af; border-color: #9ca3af; }
 
     .btn-remove-course {
       background: none;
@@ -438,8 +432,41 @@
 
     @media (max-width: 600px) {
       header h1 { font-size: 1.5rem; }
-      .form-grid { grid-template-columns: 1fr; }
+      .form-grid  { grid-template-columns: 1fr; }
       .cards-grid { grid-template-columns: 1fr; }
+
+      /* GPA Calculator mobile fixes */
+      .container, .gpa-page { padding: 1rem; }
+      .search-card, .gpa-results-card { padding: 1.25rem 1rem; }
+
+      .grade-tabs { gap: 0.35rem; }
+      .grade-tab  { padding: 0.4rem 0.85rem; font-size: 0.82rem; }
+
+      /* Course row: stack name on its own line, controls on second line */
+      .course-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        padding: 0.5rem;
+      }
+      .course-row input[type="text"] {
+        flex: 0 0 100%;
+        width: 100%;
+        font-size: 0.85rem;
+        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 0.35rem;
+      }
+      .cat-select   { flex: 1; min-width: 0; font-size: 0.75rem; }
+      .honors-btn   { font-size: 0.75rem; padding: 0.25rem 0.5rem; }
+      .grade-select { font-size: 0.78rem; width: 46px; }
+
+      /* GPA result boxes: 3-across → 1-across sooner */
+      .gpa-values { grid-template-columns: 1fr; }
+
+      /* Email row: stack input and button */
+      .email-gpa-row { flex-direction: column; align-items: stretch; }
+      .email-gpa-row input { min-width: 0; }
+      .btn-email-gpa { text-align: center; }
     }
   </style>
 </head>
@@ -910,9 +937,8 @@ function updateCourse(id, field, value) {
   } else if (field === 'grade') {
     const row = document.getElementById(`row-${id}`);
     if (row) {
-      row.querySelectorAll('.grade-btns button').forEach(btn =>
-        btn.classList.toggle('active', btn.dataset.grade === value)
-      );
+      const sel = row.querySelector('.grade-select');
+      if (sel) sel.value = value;
       const isExcl = EXCL_SET.has(c.subjectCategory) || BASE_POINTS[value] == null;
       row.classList.toggle('excluded', isExcl);
     }
@@ -957,10 +983,9 @@ function renderGradePanel() {
         `<option value="${s.value}" ${s.value === c.subjectCategory ? 'selected' : ''}>${s.label}</option>`
       ).join('');
 
-      const gradesBtns = ['A','B','C','D','F'].map(gr =>
-        `<button type="button" data-grade="${gr}" class="${c.grade === gr ? 'active' : ''}"
-          onclick="updateCourse('${c.id}','grade','${gr}')">${gr}</button>`
-      ).join('');
+      const gradesSelect = `<select class="grade-select" onchange="updateCourse('${c.id}','grade',this.value)">
+        ${['A','B','C','D','F'].map(gr => `<option value="${gr}" ${c.grade === gr ? 'selected' : ''}>${gr}</option>`).join('')}
+      </select>`;
 
       return `
         <div class="course-row ${showExcl ? 'excluded' : ''}" id="row-${c.id}">
@@ -971,7 +996,7 @@ function renderGradePanel() {
             onclick="updateCourse('${c.id}','isHonors',${!c.isHonors})">
             ${c.isHonors ? '★ Honors/AP' : 'Standard'}
           </button>
-          <div class="grade-btns">${gradesBtns}</div>
+          ${gradesSelect}
           ${showExcl
             ? `<span class="excluded-badge">${isDorF ? 'excluded' : 'not counted'}</span>`
             : `<button type="button" class="btn-remove-course" onclick="removeCourse('${c.id}')" title="Remove">✕</button>`}
